@@ -19,3 +19,9 @@ jobs:
 
       - name: Run program
         run: ./hellomake
+        
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hellomake
+          path: hellomake
