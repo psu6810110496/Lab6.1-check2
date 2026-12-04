@@ -1,0 +1,15 @@
+CC=gcc
+
+CFLAGS=-I.
+
+hellofunc.o: hellofunc.c
+	gcc -c hellofunc.c $(CFLAGS)
+
+hellomake.o: hellomake.c hellofunc.h
+	gcc -c hellomake.c $(CFLAGS)
+
+makeall: hellomake.o hellofunc.o
+	gcc -o hellomake hellomake.o hellofunc.o
+
+clean:
+	rm *.o
